@@ -1,0 +1,32 @@
+@base = http://localhost:4004/invoice/Invoices
+
+### 1. Approve: 200, status A. Send again: 409
+POST {{base}}(ID=4dde8f8d-6f2f-50b6-b157-8ba14c02825b,IsActiveEntity=true)/InvoiceService.approve
+Content-Type: application/json
+
+{}
+
+### 2. Reject: 200, status R
+POST {{base}}(ID=2ae826a6-5657-5f65-9ed8-0d6c510cbea1,IsActiveEntity=true)/InvoiceService.reject
+Content-Type: application/json
+
+{ "reason": "Amount does not match the delivery note" }
+
+### 3. Create a draft: 201
+# @name draft
+POST {{base}}
+Content-Type: application/json
+
+{
+  "invoiceNumber": "TEST-003",
+  "vendor_ID": "V1001",
+  "invoiceDate": "2026-12-18",
+  "dueDate": "2026-11-19",
+  "items": [ { "description": "Test item", "quantity": 2, "unitPrice": 100 } ]
+}
+
+### 4. Save the draft: total 210
+POST {{base}}(ID={{draft.response.body.ID}},IsActiveEntity=false)/InvoiceService.draftActivate
+Content-Type: application/json
+
+{}
