@@ -3,12 +3,14 @@
 ### 1. Approve: 200, status A. Send again: 409
 POST {{base}}(ID=4dde8f8d-6f2f-50b6-b157-8ba14c02825b,IsActiveEntity=true)/InvoiceService.approve
 Content-Type: application/json
+Authorization: Basic manager:
 
 {}
 
 ### 2. Reject: 200, status R
 POST {{base}}(ID=2ae826a6-5657-5f65-9ed8-0d6c510cbea1,IsActiveEntity=true)/InvoiceService.reject
 Content-Type: application/json
+Authorization: Basic manager:
 
 { "reason": "Amount does not match the delivery note" }
 
@@ -16,6 +18,7 @@ Content-Type: application/json
 # @name draft
 POST {{base}}
 Content-Type: application/json
+Authorization: Basic specialist:
 
 {
   "invoiceNumber": "TEST-003",
@@ -28,5 +31,6 @@ Content-Type: application/json
 ### 4. Save the draft: total 210
 POST {{base}}(ID={{draft.response.body.ID}},IsActiveEntity=false)/InvoiceService.draftActivate
 Content-Type: application/json
+Authorization: Basic specialist:
 
 {}

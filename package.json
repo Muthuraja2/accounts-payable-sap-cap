@@ -18,6 +18,23 @@
         "credentials": {
           "url": "db.sqlite"
         }
+      },
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "specialist": {
+              "roles": [
+                "APSpecialist"
+              ]
+            },
+            "manager": {
+              "roles": [
+                "APManager"
+              ]
+            }
+          }
+        }
       }
     }
   },
