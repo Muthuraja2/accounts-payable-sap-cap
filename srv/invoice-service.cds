@@ -3,7 +3,26 @@ using {ap} from '../db/schema';
 service InvoiceService @(path: '/invoice') {
 
     @odata.draft.enabled
-    entity Invoices as projection on ap.Invoices
+    entity Invoices as
+        projection on ap.Invoices {
+            *,
+            case
+                status
+                when 'A'
+                     then 'Approved'
+                when 'R'
+                     then 'Rejected'
+                else 'New'
+            end as statusText  : String(10),
+            case
+                status
+                when 'A'
+                     then 3
+                when 'R'
+                     then 1
+                else 2
+            end as criticality : Integer
+        }
         actions {
             action approve()                               returns Invoices;
             action reject(reason: String(255) @mandatory ) returns Invoices;
