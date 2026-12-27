@@ -6,12 +6,15 @@
     "@sap/cds": "^10"
   },
   "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
     "@cap-js/sqlite": "^3.1.3",
-    "cds-plugin-ui5": "^0.13.0"
+    "cds-plugin-ui5": "^0.13.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-invoice-approval": "cds watch --open invoiceapproval/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-invoice-approval": "cds watch --open invoiceapproval/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "test": "vitest run --globals"
   },
   "cds": {
     "requires": {
@@ -19,7 +22,8 @@
         "kind": "sqlite",
         "credentials": {
           "url": "db.sqlite"
-        }
+        },
+        "[test]": { "credentials": { "url": ":memory:" } }
       },
       "auth": {
         "[development]": {
