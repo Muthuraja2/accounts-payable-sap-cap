@@ -138,13 +138,13 @@
                   "detail": {
                     "route": "InvoiceItemsObjectPage"
                   }
-                }
-              }
-            },
-            "controlConfiguration": {
-              "items/@com.sap.vocabularies.UI.v1.LineItem": {
-                "tableSettings": {
-                  "creationMode": { "name": "Inline" }
+                },
+                "controlConfiguration": {
+                  "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                    "tableSettings": {
+                      "creationMode": { "name": "Inline" }
+                    }
+                  }
                 }
               }
             }
