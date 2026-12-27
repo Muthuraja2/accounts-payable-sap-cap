@@ -14,6 +14,11 @@ type InvoiceStatus : String(1) enum {
     Rejected = 'R';
 }
 
+entity InvoiceStatuses {
+    key code : String(1);
+        name : String(20);
+}
+
 entity Vendors {
     key ID   : String(10);
         name : String(100) @mandatory;

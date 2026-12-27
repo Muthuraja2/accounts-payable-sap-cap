@@ -150,3 +150,25 @@ annotate InvoiceService.Invoices actions {
     reject  @Core.OperationAvailable: ($self.status = 'N')
     (reason @title                  : '{i18n>RejectionReason}' );
 };
+
+annotate InvoiceService.InvoiceStatuses with {
+    code @title : '{i18n>Status}'
+         @Common: {
+        Text           : name,
+        TextArrangement: #TextOnly
+    };
+};
+
+annotate InvoiceService.Invoices with {
+    status @Common: {
+        ValueListWithFixedValues,
+        ValueList: {
+            CollectionPath: 'InvoiceStatuses',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: status,
+                ValueListProperty: 'code'
+            }]
+        }
+    };
+};

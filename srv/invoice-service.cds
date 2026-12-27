@@ -3,7 +3,7 @@ using {ap} from '../db/schema';
 service InvoiceService @(path: '/invoice') {
 
     @odata.draft.enabled
-    entity Invoices as
+    entity Invoices        as
         projection on ap.Invoices {
             *,
             case
@@ -29,7 +29,10 @@ service InvoiceService @(path: '/invoice') {
         };
 
     @readonly
-    entity Vendors  as projection on ap.Vendors;
+    entity Vendors         as projection on ap.Vendors;
+
+    @readonly
+    entity InvoiceStatuses as projection on ap.InvoiceStatuses;
 }
 
 annotate InvoiceService.Invoices with {
