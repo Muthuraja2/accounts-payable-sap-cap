@@ -33,6 +33,13 @@ service InvoiceService @(path: '/invoice') {
 
     @readonly
     entity InvoiceStatuses as projection on ap.InvoiceStatuses;
+
+    @odata.singleton  @cds.persistence.skip
+    entity UserInfo {
+        key ID              : String;
+            isNotSpecialist : Boolean;
+            isNotManager    : Boolean;
+    }
 }
 
 annotate InvoiceService.Invoices with {

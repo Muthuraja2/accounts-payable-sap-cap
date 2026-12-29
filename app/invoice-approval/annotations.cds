@@ -76,14 +76,16 @@ annotate InvoiceService.Invoices with @(
     ],
     UI.Identification     : [
         {
-            $Type : 'UI.DataFieldForAction',
-            Label : '{i18n>Approve}',
-            Action: 'InvoiceService.approve'
+            $Type        : 'UI.DataFieldForAction',
+            Label        : '{i18n>Approve}',
+            Action       : 'InvoiceService.approve',
+            ![@UI.Hidden]: {$edmJson: {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotManager'}}
         },
         {
-            $Type : 'UI.DataFieldForAction',
-            Label : '{i18n>Reject}',
-            Action: 'InvoiceService.reject'
+            $Type        : 'UI.DataFieldForAction',
+            Label        : '{i18n>Reject}',
+            Action       : 'InvoiceService.reject',
+            ![@UI.Hidden]: {$edmJson: {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotManager'}}
         }
     ],
     UI.FieldGroup #General: {Data: [
@@ -172,3 +174,50 @@ annotate InvoiceService.Invoices with {
         }
     };
 };
+
+// Item field changed
+annotate InvoiceService.InvoiceItems with @Common.SideEffects #Amounts: {
+    SourceProperties: [
+        quantity,
+        unitPrice,
+        vatRate
+    ],
+    TargetProperties: [
+        'netAmount',
+        'lineNumber',
+        'invoice/netAmount',
+        'invoice/vatAmount',
+        'invoice/totalAmount'
+    ]
+};
+
+// Item added or deleted
+annotate InvoiceService.Invoices with @Common.SideEffects #Items: {
+    SourceEntities  : [items],
+    TargetProperties: [
+        'netAmount',
+        'vatAmount',
+        'totalAmount'
+    ],
+    TargetEntities  : [items]
+};
+
+
+annotate InvoiceService.Invoices with @(
+    UI.CreateHidden                : {$edmJson: {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotSpecialist'}},
+    UI.DeleteHidden                : {$edmJson: {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotSpecialist'}},
+    UI.UpdateHidden                : {$edmJson: {$Or: [
+        {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotSpecialist'},
+        {$Ne: [
+            {$Path: 'status'},
+            'N'
+        ]}
+    ]}},
+    Capabilities.DeleteRestrictions: {Deletable: {$edmJson: {$And: [
+        {$Not: {$Path: '/InvoiceService.EntityContainer/UserInfo/isNotSpecialist'}},
+        {$Eq: [
+            {$Path: 'status'},
+            'N'
+        ]}
+    ]}}}
+);
